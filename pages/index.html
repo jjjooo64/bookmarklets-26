@@ -8,7 +8,7 @@
 <div id="app">
 	<a v-bind:href="bookmarkletJS">sayMyName</a> <i>edit the name field below to customize then drag this link into your bookmarks</i>
 	<br>
-	<input type="text" v-model="effable.name">
+	<input type="text" v-model="namesayer.name">
 </div>
 
 <script>
@@ -23,10 +23,10 @@ window.addEventListener
 			,data:
 			{
 				bookmarkletJS:""
-				,effable:
+				,namesayer:
 				{
 					name: "jjjooo"
-					,f() 
+					,say() 
 					{
 						alert(this.name);
 					}
@@ -34,13 +34,13 @@ window.addEventListener
 			}
 			,watch:
 			{
-				effable:
+				namesayer:
 				{
 					immediate:true
 					,deep:true
 					,handler() 
 					{
-						this.bookmarkletJS="javascript: ("+stringify(this.effable, "_____PLACEHOLDER______")+").f()";
+						this.bookmarkletJS="javascript: ("+stringify(this.namesayer, "_____PLACEHOLDER______")+").say()";
 					}
 				}	
 			}
