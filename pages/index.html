@@ -1,0 +1,52 @@
+
+<h1>
+	This small web app allows you to generate a custom bookmarklet. 
+	The source code serves to demonstrate of the usefullness of stringify.js 
+</h1>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+<script src="stringify.js"></script>
+<div id="app">
+	<a v-bind:href="bookmarkletJS">sayMyName</a> <i>edit the name field below to customize then drag this link into your bookmarks</i>
+	<br>
+	<input type="text" v-model="effable.name">
+</div>
+
+<script>
+window.addEventListener
+(
+	'load'
+	,function()
+	{
+		var app = new Vue
+		({
+			el:"#app"
+			,data:
+			{
+				bookmarkletJS:""
+				,effable:
+				{
+					name: "jjjooo"
+					,f() 
+					{
+						alert(this.name);
+					}
+				}
+			}
+			,watch:
+			{
+				effable:
+				{
+					immediate:true
+					,deep:true
+					,handler() 
+					{
+						this.bookmarkletJS="javascript: ("+stringify(this.effable, "_____PLACEHOLDER______")+").f()";
+					}
+				}	
+			}
+		
+			
+		});
+	}
+);
+</script>
